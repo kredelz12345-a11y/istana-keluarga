@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Keluarga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg-dark: radial-gradient(circle,#2b1b1b,#090909);
+--bg-light: radial-gradient(circle,#f5e6c8,#cbb27c);
+--card-dark: rgba(0,0,0,.8);
+--card-light: rgba(255,255,255,.85);
+--text-dark:#f5e6b8;
+--text-light:#2b1b1b;
+}
+
+body{
+font-family:'Playfair Display',serif;
+background:var(--bg-dark);
+color:var(--text-dark);
+overflow:hidden;
+transition:.6s}
+
+body.light{background:var(--bg-light);color:var(--text-light)}
+
+h1,h2{font-family:'Cinzel',serif;color:gold;text-align:center}
+
+/* LOGO INTRO */
+#logoIntro{position:fixed;inset:0;background:black;display:flex;justify-content:center;align-items:center;z-index:10000;animation:fadeOut 3s forwards;animation-delay:2s}
+#logoIntro h1{font-size:50px;text-shadow:0 0 30px gold;animation:pulse 1.5s infinite}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* PARTICLES */
+#particles{position:fixed;width:100vw;height:100vh;pointer-events:none;z-index:1}
+
+/* SPLASH DOOR */
+#doorScreen{position:fixed;width:100vw;height:100vh;background:black;z-index:9999;display:flex}
+.door{width:50%;background:linear-gradient(90deg,#3a1f1f,#1a0f0f);border:2px solid gold}
+#doorLeft{animation:openLeft 2s forwards}
+#doorRight{animation:openRight 2s forwards}
+@keyframes openLeft{to{transform:translateX(-100%)}}
+@keyframes openRight{to{transform:translateX(100%)}}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;width:100%;height:60px;background:rgba(0,0,0,.7);border-bottom:2px solid gold;display:flex;justify-content:space-between;align-items:center;padding:0 15px;z-index:1000}
+.nav-btn{border:1px solid gold;background:transparent;color:gold;padding:6px 12px;border-radius:8px;cursor:pointer}
+.nav-btn:hover{background:gold;color:black}
+.clock{font-weight:bold}
+
+/* SLIDES */
+.slide{display:none;width:100vw;height:100vh;justify-content:center;align-items:center;flex-direction:column;padding:70px 10px 10px;animation:fade .6s;position:relative;z-index:5}
+.active{display:flex}
+@keyframes fade{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+/* BOX */
+.box{background:var(--card-dark);border:2px solid gold;border-radius:18px;padding:25px;text-align:center;max-width:900px;width:100%;box-shadow:0 0 25px gold}
+body.light .box{background:var(--card-light)}
+
+.back-btn{margin-top:15px;padding:8px 16px;background:gold;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+
+/* HOME MENU */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;max-width:900px;width:100%;margin-top:20px}
+.menu-card{background:var(--card-dark);border:2px solid gold;border-radius:18px;padding:18px;text-align:center;cursor:pointer;transition:.4s;box-shadow:0 0 15px rgba(255,215,0,.3)}
+body.light .menu-card{background:var(--card-light)}
+.menu-card:hover{transform:scale(1.05);box-shadow:0 0 30px gold}
+
+/* TREE */
+.tree{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.member{padding:10px 14px;border:2px solid gold;border-radius:12px;background:rgba(0,0,0,.8);cursor:pointer}
+.member img{width:60px;height:60px;border-radius:50%;border:2px solid gold;display:block;margin:auto}
+.member:hover{background:gold;color:black}
+
+#popupProfile{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.7);display:none;justify-content:center;align-items:center;z-index:3000}
+.popupBox{background:black;border:2px solid gold;border-radius:15px;padding:20px;text-align:center;max-width:300px}
+.popupBox img{width:100px;height:100px;border-radius:50%;border:2px solid gold;margin-bottom:10px}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gallery-grid img{width:100%;border-radius:10px;border:2px solid gold}
+
+/* MUSIC */
+#musicBtn{position:fixed;bottom:15px;right:15px;background:gold;border:none;border-radius:50%;width:50px;height:50px;font-size:20px;cursor:pointer;box-shadow:0 0 20px gold;z-index:2000}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+.navbar h3{font-size:14px}
+.menu-card{font-size:14px}
+}
+
+/* PRINT */
+@media print{
+.navbar,#musicBtn,#particles,#logoIntro,#doorScreen{display:none}
+body{background:white;color:black}
+}
+</style>
+</head>
+<body>
+
+<div id="logoIntro"><h1>DINASTI KELUARGA</h1></div>
+<canvas id="particles"></canvas>
+
+<!-- DOOR INTRO -->
+<div id="doorScreen"><div class="door" id="doorLeft"></div><div class="door" id="doorRight"></div></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<h3>Istana Keluarga</h3>
+<div>
+<span id="clock" class="clock"></span>
+<button class="nav-btn" onclick="toggleTheme()">☀/🌙</button>
+<button class="nav-btn" onclick="window.print()">🖨 PDF</button>
+<button class="nav-btn" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop><source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1f0cc8f49d.mp3"></audio>
+<button id="musicBtn" onclick="toggleMusic()">♫</button>
+
+<!-- LOGIN -->
+<div class="slide active" id="loginSlide">
+<div class="box">
+<h2>Gerbang Istana</h2>
+<input id="username" placeholder="Nama"><br><br>
+<input type="password" id="password" placeholder="Sandi"><br><br>
+<button onclick="login()">Masuk Istana</button>
+<p id="errorMsg" style="color:red"></p>
+</div>
+</div>
+
+<!-- HOME -->
+<div class="slide" id="homeSlide">
+<h1>Aula Kerajaan</h1>
+<p>Website Resmi Keluarga</p>
+<div class="menu-grid">
+<div class="menu-card" onclick="showSlide('treeSlide')">Family Tree</div>
+<div class="menu-card" onclick="showSlide('gallerySlide')">Galeri</div>
+<div class="menu-card" onclick="showSlide('addMemberSlide')">Tambah Anggota</div>
+<div class="menu-card" onclick="showSlide('historySlide')">Sejarah Keluarga</div>
+<div class="menu-card" onclick="showSlide('mapSlide')">Peta Asal</div>
+</div>
+</div>
+
+<!-- FAMILY TREE -->
+<div class="slide" id="treeSlide">
+<div class="box">
+<h2>Silsilah Keluarga</h2>
+<div class="tree" id="treeList"></div>
+<button class="back-btn" onclick="showSlide('homeSlide')">Kembali</button>
+</div>
+</div>
+
+<!-- ADD MEMBER -->
+<div class="slide" id="addMemberSlide">
+<div class="box">
+<h2>Tambah Anggota</h2>
+<input id="newName" placeholder="Nama"><br><br>
+<input id="newRole" placeholder="Peran"><br><br>
+<input type="file" id="newPhoto"><br><br>
+<button onclick="addMember()">Tambah</button>
+<button class="back-btn" onclick="showSlide('homeSlide')">Kembali</button>
+</div>
+</div>
+
+<!-- GALLERY -->
+<div class="slide" id="gallerySlide">
+<div class="box">
+<h2>Galeri Keluarga</h2>
+<input type="file" onchange="uploadPhoto(event)"><br><br>
+<div class="gallery-grid" id="gallery"></div>
+<button class="back-btn" onclick="showSlide('homeSlide')">Kembali</button>
+</div>
+</div>
+
+<!-- HISTORY -->
+<div class="slide" id="historySlide">
+<div class="box">
+<h2>Sejarah Keluarga</h2>
+<textarea id="historyText" placeholder="Tuliskan sejarah keluarga..." style="width:100%;height:200px"></textarea><br><br>
+<button onclick="saveHistory()">Simpan</button>
+<button class="back-btn" onclick="showSlide('homeSlide')">Kembali</button>
+</div>
+</div>
+
+<!-- MAP -->
+<div class="slide" id="mapSlide">
+<div class="box">
+<h2>Peta Asal Keluarga</h2>
+<iframe width="100%" height="300" src="https://www.openstreetmap.org/export/embed.html"></iframe>
+<button class="back-btn" onclick="showSlide('homeSlide')">Kembali</button>
+</div>
+</div>
+
+<!-- PROFILE POPUP -->
+<div id="popupProfile">
+<div class="popupBox">
+<img id="popImg">
+<h3 id="popName"></h3>
+<p id="popRole"></p>
+<button class="back-btn" onclick="popupProfile.style.display='none'">Tutup</button>
+</div>
+</div>
+
+<script>
+setTimeout(()=>doorScreen.style.display='none',2000)
+
+function login(){if(username.value==='akbar'&&password.value==='akbar123'){showSlide('homeSlide')}else errorMsg.innerText='Akses Ditolak'}
+function logout(){showSlide('loginSlide')}
+
+function showSlide(id){document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+let playing=false
+function toggleMusic(){playing?bgMusic.pause():bgMusic.play();playing=!playing}
+
+function toggleTheme(){document.body.classList.toggle('light')}
+
+setInterval(()=>{clock.innerText=new Date().toLocaleTimeString()},1000)
+
+// FAMILY
+let family=JSON.parse(localStorage.getItem('family'))||[]
+function renderFamily(){treeList.innerHTML='';family.forEach(m=>{let d=document.createElement('div');d.className='member';d.innerHTML=(m.photo?'<img src="'+m.photo+'">':'')+m.name;d.onclick=()=>{popName.innerText=m.name;popRole.innerText=m.role;popImg.src=m.photo||'';popupProfile.style.display='flex'};treeList.appendChild(d)})}
+
+function addMember(){let file=newPhoto.files[0];if(file){let reader=new FileReader();reader.onload=function(){family.push({name:newName.value,role:newRole.value,photo:reader.result});localStorage.setItem('family',JSON.stringify(family));renderFamily()};reader.readAsDataURL(file)}else{family.push({name:newName.value,role:newRole.value,photo:null});localStorage.setItem('family',JSON.stringify(family));renderFamily()}newName.value='';newRole.value='';newPhoto.value=''}
+renderFamily()
+
+// GALLERY
+function uploadPhoto(e){let img=document.createElement('img');img.src=URL.createObjectURL(e.target.files[0]);gallery.appendChild(img)}
+
+// HISTORY
+historyText.value=localStorage.getItem('history')||''
+function saveHistory(){localStorage.setItem('history',historyText.value);alert('Sejarah Tersimpan')}
+
+// PARTICLES
+const canvas=particles,ctx=canvas.getContext('2d');canvas.width=innerWidth;canvas.height=innerHeight;let p=[]
+for(let i=0;i<70;i++)p.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*3+1,s:Math.random()*1+0.5})
+function anim(){ctx.clearRect(0,0,canvas.width,canvas.height);p.forEach(a=>{ctx.fillStyle='gold';ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill();a.y+=a.s;if(a.y>canvas.height)a.y=0});requestAnimationFrame(anim)}
+anim()
+</script>
+</body>
+</html>
